@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Path Dashboard - MVP Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #1A202C;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2D3748;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4A5568;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: #2D3748;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #E2E8F0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #2D3748;
+        }
+
+        .feature-card p {
+            color: #4A5568;
+            line-height: 1.6;
+        }
+
+        /* Demo Section */
+        .demo {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #F7FAFC 0%, #EDF2F7 100%);
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .demo-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .demo-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .demo-card h4 {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2D3748;
+        }
+
+        .demo-card p {
+            font-size: 0.9rem;
+            color: #4A5568;
+            margin-bottom: 1rem;
+        }
+
+        .demo-button {
+            background: #68D391;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .demo-button:hover {
+            background: #38A169;
+        }
+
+        /* Tech Stack */
+        .tech-stack {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .tech-item {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 12px;
+            background: #F7FAFC;
+            transition: background-color 0.3s ease;
+        }
+
+        .tech-item:hover {
+            background: #EDF2F7;
+        }
+
+        .tech-item i {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .tech-item h4 {
+            font-weight: 600;
+            color: #2D3748;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2D3748;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer p {
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .demo-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Alert Box */
+        .alert {
+            background: #FFF5F5;
+            border: 1px solid #FED7D7;
+            color: #C53030;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            text-align: center;
+        }
+
+        .alert h4 {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <a href="#" class="logo">Learning Path Dashboard</a>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#demo">Demo</a></li>
+                <li><a href="#tech">Tech Stack</a></li>
+                <li><a href="#setup">Setup</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Learning Path Dashboard</h1>
+            <p>Track your skills, accelerate your growth. A comprehensive solution for structured learning and progress monitoring.</p>
+            <a href="#setup" class="cta-button">Get Started Now</a>
+        </div>
+    </section>
+
+    <!-- Alert Section -->
+    <section style="padding: 2rem 0; background: white;">
+        <div class="container">
+            <div class="alert">
+                <h4>🚀 MVP Ready!</h4>
+                <p>This is a fully functional full-stack application with backend API, frontend interface, and database. Follow the setup instructions below to run it locally.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-search feature-icon"></i>
+                    <h3>Skill Discovery</h3>
+                    <p>Browse and filter 18+ skills across 5 categories. Find the perfect skills to learn with detailed information, prerequisites, and estimated time.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-route feature-icon"></i>
+                    <h3>Learning Path Management</h3>
+                    <p>Create personalized learning sequences. Add skills to your path, set priorities, and organize your educational journey.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-chart-line feature-icon"></i>
+                    <h3>Progress Tracking</h3>
+                    <p>Update progress with interactive sliders (0-100%). Add notes, track time spent, and monitor your learning velocity.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-chart-pie feature-icon"></i>
+                    <h3>Dashboard Analytics</h3>
+                    <p>Visual charts and statistics show your overall progress. Track completion rates, recent activity, and skill distribution.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-users feature-icon"></i>
+                    <h3>Demo Accounts</h3>
+                    <p>4 pre-configured user accounts with realistic progress data. Experience different learning scenarios and use cases.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-mobile-alt feature-icon"></i>
+                    <h3>Responsive Design</h3>
+                    <p>Works perfectly on desktop, tablet, and mobile. Modern Material-UI interface with smooth animations and interactions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="demo">
+        <div class="container">
+            <h2 class="section-title">Try the Demo</h2>
+            <p style="text-align: center; color: #4A5568; margin-bottom: 2rem;">
+                Use these demo accounts to explore different user experiences and learning paths.
+            </p>
+            <div class="demo-grid">
+                <div class="demo-card">
+                    <h4>Admin Account</h4>
+                    <p>Full access to all features and user management</p>
+                    <p><strong>Email:</strong> admin@demo.com<br><strong>Password:</strong> demo123</p>
+                    <button class="demo-button" onclick="copyCredentials('admin@demo.com', 'demo123')">Copy Credentials</button>
+                </div>
+                
+                <div class="demo-card">
+                    <h4>Sarah Johnson</h4>
+                    <p>Web development track with JavaScript, React, SQL progress</p>
+                    <p><strong>Email:</strong> sarah@demo.com<br><strong>Password:</strong> demo123</p>
+                    <button class="demo-button" onclick="copyCredentials('sarah@demo.com', 'demo123')">Copy Credentials</button>
+                </div>
+                
+                <div class="demo-card">
+                    <h4>Mike Chen</h4>
+                    <p>Data science track with Python, ML, Data Analysis progress</p>
+                    <p><strong>Email:</strong> mike@demo.com<br><strong>Password:</strong> demo123</p>
+                    <button class="demo-button" onclick="copyCredentials('mike@demo.com', 'demo123')">Copy Credentials</button>
+                </div>
+                
+                <div class="demo-card">
+                    <h4>Emma Wilson</h4>
+                    <p>Design & management track with UI/UX, Leadership progress</p>
+                    <p><strong>Email:</strong> emma@demo.com<br><strong>Password:</strong> demo123</p>
+                    <button class="demo-button" onclick="copyCredentials('emma@demo.com', 'demo123')">Copy Credentials</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section id="tech" class="tech-stack">
+        <div class="container">
+            <h2 class="section-title">Technology Stack</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <i class="fab fa-react"></i>
+                    <h4>React 18</h4>
+                    <p>Modern frontend framework</p>
+                </div>
+                
+                <div class="tech-item">
+                    <i class="fab fa-node-js"></i>
+                    <h4>Node.js</h4>
+                    <p>Backend runtime and API</p>
+                </div>
+                
+                <div class="tech-item">
+                    <i class="fas fa-database"></i>
+                    <h4>PostgreSQL</h4>
+                    <p>Relational database</p>
+                </div>
+                
+                <div class="tech-item">
+                    <i class="fas fa-layer-group"></i>
+                    <h4>Express</h4>
+                    <p>RESTful API framework</p>
+                </div>
+                
+                <div class="tech-item">
+                    <i class="fas fa-palette"></i>
+                    <h4>Material-UI</h4>
+                    <p>React component library</p>
+                </div>
+                
+                <div class="tech-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <h4>Recharts</h4>
+                    <p>Data visualization</p>
+                </div>
+                
+                <div class="tech-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>JWT Auth</h4>
+                    <p>Secure authentication</p>
+                </div>
+                
+                <div class="tech-item">
+                    <i class="fas fa-code"></i>
+                    <h4>JavaScript</h4>
+                    <p>Full-stack language</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Setup Instructions -->
+    <section id="setup" style="padding: 4rem 0; background: #F7FAFC;">
+        <div class="container">
+            <h2 class="section-title">Quick Setup (5 minutes)</h2>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); margin-bottom: 2rem;">
+                    <h3 style="color: #2D3748; margin-bottom: 1rem;">Prerequisites</h3>
+                    <ul style="color: #4A5568; line-height: 1.8;">
+                        <li>Node.js 16+ (Check with: <code>node --version</code>)</li>
+                        <li>PostgreSQL 12+ (Check with: <code>psql --version</code>)</li>
+                        <li>npm or yarn package manager</li>
+                    </ul>
+                </div>
+                
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); margin-bottom: 2rem;">
+                    <h3 style="color: #2D3748; margin-bottom: 1rem;">Installation Steps</h3>
+                    <ol style="color: #4A5568; line-height: 1.8;">
+                        <li><strong>Install dependencies:</strong><br><code>npm run install:all</code></li>
+                        <li><strong>Setup database:</strong><br><code>npm run db:setup</code></li>
+                        <li><strong>Start development servers:</strong><br><code>npm run dev</code></li>
+                        <li><strong>Open in browser:</strong><br><a href="http://localhost:3000" style="color: #667eea;">http://localhost:3000</a></li>
+                    </ol>
+                </div>
+                
+                <div style="background: #E6FFFA; border: 1px solid #81E6D9; padding: 1.5rem; border-radius: 12px;">
+                    <h4 style="color: #2D3748; margin-bottom: 0.5rem;">🎉 Success!</h4>
+                    <p style="color: #4A5568; margin: 0;">After setup, you'll have a fully functional learning path dashboard with demo accounts, sample skills, and realistic progress data ready to explore!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Learning Path Dashboard. Built with ❤️ for continuous learning and growth.</p>
+            <p style="margin-top: 0.5rem; opacity: 0.6;">Full-stack solution demonstrating modern web development practices</p>
+        </div>
+    </footer>
+
+    <script>
+        function copyCredentials(email, password) {
+            const text = `Email: ${email}\nPassword: ${password}`;
+            navigator.clipboard.writeText(text).then(function() {
+                // Create temporary notification
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: #68D391;
+                    color: white;
+                    padding: 1rem;
+                    border-radius: 8px;
+                    z-index: 1000;
+                    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+                `;
+                notification.textContent = 'Credentials copied to clipboard!';
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 3000);
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
